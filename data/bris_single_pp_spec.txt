@@ -1,0 +1,185 @@
+BRIS Single PP Data File - Field Specification
+================================================
+(Captured from BRIS docs, current as of 2026-04-30)
+
+KEY FIELDS FOR HANDICAPPING:
+  1   Track (3-char)
+  2   Date (YYYYMMDD)
+  3   Race #
+  4   Post Position
+  5   Entry (S=scratched)
+  6   Distance (yards, neg for "about")
+  7   Surface (D=dirt, T=turf, d=inner dirt, t=inner turf)
+  9   Race Type (G1/G2/G3/N/A/R/T/C/CO/S/M/AO/MO/NO)
+  10  Age/Sex Restrictions (3-char)
+  11  Today's Race Classification
+  12  Purse
+  16  Race Conditions (long text)
+  17  Today's Lasix list (1st horse only)
+  25  All-Weather flag (A)
+  28  Today's Trainer
+  29-32 Trainer Sts/Wins/Places/Shows current meet
+  33  Today's Jockey
+  35-38 Jockey Sts/Wins/Places/Shows current meet
+  39  Owner
+  40  Owner's Silks
+  43  Program Number
+  44  Morning Line Odds (decimal)
+  45  Horse Name
+  46  Year of Birth
+  47  Foaling Month
+  49  Sex
+  50  Color
+  51  Weight
+  52  Sire
+  53  Sire's Sire
+  54  Dam
+  55  Dam's Sire
+  56  Breeder
+  57  State/Country bred
+  62  Today's Medication (0=none,1=Lasix,2=Bute,3=B+L,4=1stL,5=B+1stL)
+  64  Equipment Change (0=none,1=Blnkr ON,2=Blnkr OFF)
+  65-69    Lifetime @ Today's Distance: Sts/W/P/S/Earn
+  70-74    Lifetime @ Today's Track: Sts/W/P/S/Earn
+  75-79    Lifetime Turf: Sts/W/P/S/Earn
+  80-84    Lifetime Wet: Sts/W/P/S/Earn
+  85-90    Current Year: Year/Sts/W/P/S/Earn
+  91-96    Previous Year: Year/Sts/W/P/S/Earn
+  97-101   Lifetime: Sts/W/P/S/Earn
+  102-113  Workout Date #1-#12 (CYMD)
+  114-125  Workout Time (sec.hund; negative = bullet)
+  126-137  Workout Track
+  138-149  Workout Distance (yards)
+  150-161  Workout Track Condition
+  162-173  Workout Description (H/B + g for gate + D for dogs)
+  174-185  Workout Main/Inner indicator
+  186-197  # of Works that day/distance
+  198-209  Rank of work
+  210      BRIS Run Style (E/EP/P/S — pace style)
+  211      Quirin Speed Points (0-8)
+  214-218  BRIS Pace Pars: 2f/4f/6f/Speed/Late
+  219-223  T/J Combo 365D Sts/W/P/S/ROI
+  224      Days since last race
+  231-236  Lifetime AW: Sts/W/P/S/Earn/Best Speed
+  238      Today's "Low" Claim Price
+  239      Statebred flag
+  240-248  Wager Types
+  251      *** BRIS PRIME POWER RATING *** (composite)
+
+PAST PERFORMANCE DATA (last 10 races, 10 entries each, most recent first):
+  256-265  Race Date
+  266-275  Days since previous race
+  276-285  Track Code
+  286-295  BRIS Track Code
+  296-305  Race #
+  306-315  Track Condition
+  316-325  Distance (yds)
+  326-335  Surface
+  336-345  Special Chute (c)
+  346-355  # of entrants
+  356-365  Post Position
+  366-375  Equipment (b=blinkers)
+  376-385  Race name
+  386-395  Medication
+  396-405  Trip Comment (100 char)
+  406-415  Winner Name
+  416-425  2nd Place Name
+  426-435  3rd Place Name
+  436-445  Winner Weight
+  446-455  2nd Weight
+  456-465  3rd Weight
+  466-475  Winner Margin
+  476-485  2nd Margin
+  486-495  3rd Margin
+  496-505  Alternate/Extra Comment
+  506-515  Weight carried
+  516-525  Odds
+  526-535  Entry flag
+  536-545  Race Classification
+  546-555  Claim Price (of horse)
+  556-565  Purse
+  566-575  Start Call Position
+  576-585  1st Call Position
+  586-595  2nd Call Position
+  596-605  Gate Call Position
+  606-615  Stretch Position
+  616-625  Finish Position
+  626-635  Money Position
+  636-645  Start Call BtnLngths/Ldr margin
+  646-655  Start Call BtnLngths only
+  656-665  1st Call BtnLngths/Ldr margin
+  666-675  1st Call BtnLngths only
+  676-685  2nd Call BtnLngths/Ldr margin
+  686-695  2nd Call BtnLngths only
+  696-705  BRIS Race Shape - 1st Call
+  716-725  Stretch BtnLngths/Ldr margin
+  726-735  Stretch BtnLngths only
+  736-745  Finish BtnLngths/Wnr margin
+  746-755  Finish BtnLngths only
+  756-765  BRIS Race Shape - 2nd Call
+  766-775  *** BRIS 2f Pace Fig ***
+  776-785  *** BRIS 4f Pace Fig ***
+  786-795  *** BRIS 6f Pace Fig (E2) ***
+  796-805  BRIS 8f Pace Fig
+  806-815  BRIS 10f Pace Fig
+  816-825  *** BRIS Late Pace Fig ***
+  846-855  *** BRIS SPEED RATING ***
+  856-865  Speed Rating (Equibase?)
+  866-875  Track Variant
+  876-885  2f Fraction
+  886-895  3f Fraction
+  896-905  4f Fraction
+  906-915  5f Fraction
+  916-925  6f Fraction
+  926-935  7f Fraction
+  936-945  8f Fraction
+  946-955  10f Fraction
+  956-965  12f Fraction
+  966-975  14f Fraction
+  976-985  16f Fraction
+  986-995  Fraction #1
+  996-1005 Fraction #2
+  1006-1015 Fraction #3
+  1036-1045 Final Time
+  1046-1055 Claimed code
+  1056-1065 Trainer
+  1066-1075 Jockey
+  1076-1085 Apprentice Wt allow
+  1086-1095 Race Type
+  1096-1105 Age/Sex Restrictions
+  1106-1115 Statebred flag
+  1116-1125 Restricted/Qualifier
+  1126-1135 Favorite indicator
+  1136-1145 Front Bandages
+
+OTHER:
+  1147-1151 Trainer Current Year: Sts/W/P/S/ROI
+  1152-1156 Trainer Prev Year: Sts/W/P/S/ROI
+  1157-1161 Jockey Current Year: Sts/W/P/S/ROI
+  1162-1166 Jockey Prev Year: Sts/W/P/S/ROI
+  1167-1176 BRIS Speed Par for last 10 race classes
+  1177      Sire Stud Fee
+  1178      Best BRIS Speed - Fast track
+  1179      Best BRIS Speed - Turf
+  1180      Best BRIS Speed - Off track
+  1181      Best BRIS Speed - Distance
+  1222      Auction Price
+  1223      Where/When Sold at Auction
+  1264      *** BRIS Dirt Pedigree Rating ***
+  1265      BRIS Mud Pedigree Rating
+  1266      BRIS Turf Pedigree Rating
+  1267      *** BRIS Dist Pedigree Rating ***
+  1328      Best BRIS Speed: Life
+  1329      Best BRIS Speed: Most Recent Year
+  1330      Best BRIS Speed: 2nd Most Recent Year
+  1331      Best BRIS Speed: Today's Track
+  1332-1336 FAST Dirt record: Sts/W/P/S/Earn
+  1337-1361 6 Key Trainer Stat Categories (Cat/Sts/Win%/ITM%/ROI)
+  1367-1373 JKY@Dis/JkyonTurf: Label/Sts/W/P/S/ROI/Earn
+  1383-1392 Extended Start Comment (last 10)
+
+AGE/SEX CODES (3 char):
+  1st: A=2yo, B=3yo, C=4yo, D=5yo, E=3&4yo, F=4&5yo, G=3-5yo, H=all
+  2nd: O=age Only, U=age & Up
+  3rd: N=No sex restriction, M=Mares & Fillies, C=Colts/Geldings, F=Fillies only
+  Example: BOF = 3yo only fillies (= Oaks/Derby qualifier age range, F=Oaks)

@@ -1,0 +1,15 @@
+[Unit]
+Description=Derby/Oaks live odds scraper (adaptive-cadence daemon)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/derby-scraper/.venv/bin/python %h/derby-scraper/scrape.py --daemon
+Restart=on-failure
+RestartSec=15s
+StandardOutput=append:%h/derby-scraper/scrape.log
+StandardError=append:%h/derby-scraper/scrape.log
+
+[Install]
+WantedBy=default.target

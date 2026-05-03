@@ -1,0 +1,266 @@
+{
+  "endpoints": {
+    "wpsfullpools": {
+      "Debug": "off",
+      "UTS": "1777663270459",
+      "PoolTotals": [
+        {
+          "PoolType": "PL",
+          "Amount": "51137",
+          "Base": "2",
+          "Track": "CD",
+          "Type": "Thoroughbred",
+          "Race": "7"
+        },
+        {
+          "PoolType": "SH",
+          "Amount": "35794",
+          "Base": "2",
+          "Track": "CD",
+          "Type": "Thoroughbred",
+          "Race": "7"
+        },
+        {
+          "PoolType": "WN",
+          "Amount": "169810",
+          "Base": "2",
+          "Track": "CD",
+          "Type": "Thoroughbred",
+          "Race": "7"
+        }
+      ],
+      "PoolTotalsContext": {
+        "Track": "CD",
+        "Type": "Thoroughbred",
+        "Race": "7"
+      },
+      "WPSPools": {
+        "Track": "CD",
+        "Type": "Thoroughbred",
+        "TotalsRace": "7",
+        "Entries": [
+          {
+            "ProgramNumber": "1",
+            "Win": "-2",
+            "Place": "-2",
+            "Show": "-2",
+            "WinPct": "0.00",
+            "PlacePct": "0.00",
+            "ShowPct": "0.00"
+          },
+          {
+            "ProgramNumber": "2",
+            "Win": "-2",
+            "Place": "-2",
+            "Show": "-2",
+            "WinPct": "0.00",
+            "PlacePct": "0.00",
+            "ShowPct": "0.00"
+          },
+          {
+            "ProgramNumber": "3",
+            "Win": "10203",
+            "Place": "4188",
+            "Show": "4102",
+            "WinPct": "6.0",
+            "PlacePct": "8.2",
+            "ShowPct": "11.5"
+          },
+          {
+            "ProgramNumber": "4",
+            "Win": "11608",
+            "Place": "7195",
+            "Show": "5791",
+            "WinPct": "6.8",
+            "PlacePct": "14.1",
+            "ShowPct": "16.2"
+          },
+          {
+            "ProgramNumber": "5",
+            "Win": "23446",
+            "Place": "10307",
+            "Show": "4996",
+            "WinPct": "13.8",
+            "PlacePct": "20.2",
+            "ShowPct": "14.0"
+          },
+          {
+            "ProgramNumber": "6",
+            "Win": "90947",
+            "Place": "18081",
+            "Show": "12366",
+            "WinPct": "53.6",
+            "PlacePct": "35.4",
+            "ShowPct": "34.5"
+          },
+          {
+            "ProgramNumber": "7",
+            "Win": "13292",
+            "Place": "5443",
+            "Show": "4202",
+            "WinPct": "7.8",
+            "PlacePct": "10.6",
+            "ShowPct": "11.7"
+          },
+          {
+            "ProgramNumber": "8",
+            "Win": "9921",
+            "Place": "2802",
+            "Show": "2356",
+            "WinPct": "5.8",
+            "PlacePct": "5.5",
+            "ShowPct": "6.6"
+          },
+          {
+            "ProgramNumber": "9",
+            "Win": "10391",
+            "Place": "3119",
+            "Show": "1978",
+            "WinPct": "6.1",
+            "PlacePct": "6.1",
+            "ShowPct": "5.5"
+          }
+        ],
+        "PctRace": "7"
+      }
+    },
+    "exoticpools": {
+      "Debug": "off",
+      "UTS": "1777663327742",
+      "PoolTotalsContext": {
+        "Track": "CD",
+        "Type": "Thoroughbred",
+        "Race": "7"
+      },
+      "PoolTotals": [
+        {
+          "PoolType": "EX",
+          "Amount": "102326",
+          "Base": "2",
+          "Track": "CD",
+          "Type": "Thoroughbred",
+          "Race": "7"
+        },
+        {
+          "PoolType": "TR",
+          "Amount": "59519",
+          "Base": "1",
+          "Track": "CD",
+          "Type": "Thoroughbred",
+          "Race": "7"
+        },
+        {
+          "PoolType": "QD",
+          "Amount": "16948",
+          "Base": "1",
+          "Track": "CD",
+          "Type": "Thoroughbred",
+          "Race": "7"
+        },
+        {
+          "PoolType": "E5",
+          "Amount": "2386",
+          "Base": "1",
+          "Track": "CD",
+          "Type": "Thoroughbred",
+          "Race": "7"
+        },
+        {
+          "PoolType": "DD",
+          "Amount": "33387",
+          "Base": "1",
+          "Track": "CD",
+          "Type": "Thoroughbred",
+          "Race": "7"
+        },
+        {
+          "PoolType": "P3",
+          "Amount": "47519",
+          "Base": "1",
+          "Track": "CD",
+          "Type": "Thoroughbred",
+          "Race": "7"
+        },
+        {
+          "PoolType": "P5",
+          "Amount": "198286",
+          "Base": "1",
+          "Track": "CD",
+          "Type": "Thoroughbred",
+          "Race": "7"
+        }
+      ]
+    },
+    "oddsmtppost": {
+      "Debug": "off",
+      "UTS": "1777663328144",
+      "MtpInfo": {
+        "BrisCode": "cd",
+        "Mtp": "26",
+        "RaceNum": "7"
+      },
+      "PostTime": {
+        "BrisCode": "cd",
+        "PostTime": "03:48"
+      },
+      "WinOdds": {
+        "Entries": [
+          {
+            "ProgramNumber": "1",
+            "NumOdds": "-1.0",
+            "TextOdds": "SCR"
+          },
+          {
+            "ProgramNumber": "2",
+            "NumOdds": "-1.0",
+            "TextOdds": "SCR"
+          },
+          {
+            "ProgramNumber": "3",
+            "NumOdds": "12.0",
+            "TextOdds": " 12"
+          },
+          {
+            "ProgramNumber": "4",
+            "NumOdds": "10.0",
+            "TextOdds": " 10"
+          },
+          {
+            "ProgramNumber": "5",
+            "NumOdds": "4.5",
+            "TextOdds": "9/2"
+          },
+          {
+            "ProgramNumber": "6",
+            "NumOdds": "0.5",
+            "TextOdds": "1/2"
+          },
+          {
+            "ProgramNumber": "7",
+            "NumOdds": "9.0",
+            "TextOdds": "  9"
+          },
+          {
+            "ProgramNumber": "8",
+            "NumOdds": "11.0",
+            "TextOdds": " 11"
+          },
+          {
+            "ProgramNumber": "9",
+            "NumOdds": "12.0",
+            "TextOdds": " 12"
+          }
+        ]
+      }
+    }
+  },
+  "track": "CD",
+  "race": 7,
+  "date": "20260501",
+  "day": "friday",
+  "fetched_at": "2026-05-01T19:22:08.211130+00:00",
+  "scheduled_post": "2026-05-01T19:48:00+00:00",
+  "computed_mtp": 25,
+  "is_live": true,
+  "real_odds_count": 7
+}

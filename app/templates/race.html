@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+{% set pretty = meta.race_class | pretty_class %}
+{% set surface_word = {"D":"dirt","T":"turf","d":"inner dirt","t":"inner turf"}.get(meta.surface, meta.surface) %}
+{% set distance_f = "%.1f"|format(meta.distance_yards / 220.0) %}
+
+{% set og_url = 'https://derby.node44.com' + request.path %}
+{% set og_img = 'https://derby.node44.com' + url_for('static', filename='img/og.jpg') %}
+{% set og_title = 'R' ~ meta.race_num ~ ' · ' ~ pretty ~ ' — Sharp Picks' %}
+{% set bits = [distance_f ~ 'f ' ~ surface_word, '$' ~ '{:,}'.format(meta.purse), meta.field_size ~ ' runners'] %}
+{% if mtp_minutes is not none and mtp_minutes > 0 %}
+  {% set _ = bits.append(mtp_minutes ~ ' MTP') %}
+{% elif post_time_et %}
+  {% set _ = bits.append('post ' ~ post_time_et ~ ' ET') %}
+{% endif %}
+{% set og_desc = card_label ~ ' · ' ~ bits|join(' · ') ~ ' · model edge, live tote, ticket menus.' %}
+
+<title>R{{ meta.race_num }} {{ pretty }} — derby.node44.com</title>
+<meta name="description" content="{{ og_desc }}">
+<link rel="icon" type="image/jpeg" sizes="any" href="{{ url_for('static', filename='img/og.jpg') }}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="derby.node44.com">
+<meta property="og:title" content="{{ og_title }}">
+<meta property="og:description" content="{{ og_desc }}">
+<meta property="og:url" content="{{ og_url }}">
+<meta property="og:image" content="{{ og_img }}">
+<meta property="og:image:secure_url" content="{{ og_img }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="derby.node44.com — sharp picks for the 2026 Oaks &amp; Derby">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ og_title }}">
+<meta name="twitter:description" content="{{ og_desc }}">
+<meta name="twitter:image" content="{{ og_img }}">
+<meta name="twitter:image:alt" content="derby.node44.com — sharp picks for the 2026 Oaks &amp; Derby">
+
+<meta name="theme-color" content="#0e1116">
+<meta http-equiv="refresh" content="30">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ css_version }}">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <h1>derby<span class="dot">.</span>node44</h1>
+    <div class="tag">sharp picks · 2026 oaks &amp; derby</div>
+    {% if live_users %}
+      <div class="live-users" title="Unique visitors active in the last {{ 5 }} min, scraped from nginx logs.">
+        <span class="live-dot"></span>
+        {{ live_users }} watching
+      </div>
+    {% endif %}
+  </div>
+
+  <nav>
+    {% if prev_race %}
+    <a class="navbtn" href="{{ url_for('race_view', track=prev_race.track, day=prev_race.day, race=prev_race.race_num) }}">← R{{ prev_race.race_num }}</a>
+    {% else %}
+    <span class="navbtn disabled">← prev</span>
+    {% endif %}
+
+    <div class="now">
+      {% if mtp_minutes is not none %}
+        {% if mtp_minutes <= 0 %}
+          <span class="off">OFF</span>
+        {% elif mtp_minutes <= 5 %}
+          <span class="hot">{{ mtp_minutes }} MTP</span>
+        {% elif mtp_minutes <= 30 %}
+          <span class="warm">{{ mtp_minutes }} MTP</span>
+        {% else %}
+          <span class="cool">{{ mtp_minutes }} MTP</span>
+        {% endif %}
+      {% endif %}
+      {% if post_time_et %}
+        <span class="posttime">post {{ post_time_et }} ET</span>
+      {% endif %}
+    </div>
+
+    {% if next_race %}
+    <a class="navbtn" href="{{ url_for('race_view', track=next_race.track, day=next_race.day, race=next_race.race_num) }}">R{{ next_race.race_num }} →</a>
+    {% else %}
+    <span class="navbtn disabled">next →</span>
+    {% endif %}
+  </nav>
+</header>
+
+<section class="race-info">
+  <div class="race-title">
+    <span class="card-label">{{ card_label }}</span>
+    <span class="race-num">Race {{ meta.race_num }}</span>
+    <span class="race-class" title="{{ meta.race_class }}">{{ pretty }}</span>
+  </div>
+  <div class="race-meta">
+    {{ "%.1f"|format(meta.distance_yards / 220.0) }}f
+    · {{ {"D":"Dirt","T":"Turf","d":"Inner Dirt","t":"Inner Turf"}.get(meta.surface, meta.surface) }}
+    · ${{ "{:,}".format(meta.purse) }}
+    · {{ meta.field_size }} entries
+    · {{ pace.E_count }}E / {{ pace.EP_count }}EP / {{ pace.P_count }}P / {{ pace.S_count }}S
+    {% if pace.pressure >= 0.7 %}<span class="pace-tag hot">hot pace expected</span>
+    {% elif pace.pressure <= 0.3 %}<span class="pace-tag cool">slow pace expected</span>
+    {% else %}<span class="pace-tag mid">moderate pace</span>{% endif %}
+  </div>
+
+  <div class="data-source">
+    Odds source: <strong>{{ snapshot_source }}</strong>
+    {% if snapshot_source == 'LIVE TOTE' and snapshot_age_min is not none %}
+      · last update {{ snapshot_age_min|round(1) }} min ago
+      {% if snapshot_age_min > 6 %}<span class="warn">⚠ stale</span>{% endif %}
+    {% elif snapshot_source == 'WIN POOL %' and snapshot_age_min is not none %}
+      · last update {{ snapshot_age_min|round(1) }} min ago
+    {% else %}
+      {% if mtp_minutes is not none and mtp_minutes < 60 %}
+        · TwinSpires hasn't quoted this race yet
+      {% else %}
+        · tote hasn't opened yet
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+
+<!-- Bet input -->
+<section class="bet-input">
+  <form method="get" action="">
+    <label>Per-card budget: $
+      <input type="number" name="budget" value="{{ budget|int }}" min="2" max="10000" step="1">
+    </label>
+    <button type="submit">Update</button>
+    <span class="hint">saved across races · each card sizes to this</span>
+  </form>
+</section>
+
+{% if race_commentary %}
+<section class="race-commentary">
+  <div class="race-commentary-tag">LIVE READ</div>
+  <p>{{ race_commentary }}</p>
+</section>
+{% endif %}
+
+{# Reusable card markup so each lane renders the same way #}
+{% macro render_card(tier, t) %}
+  {% if t %}
+  <div class="ticket ticket-{{ tier }}{% if t.skip %} ticket-skip{% endif %}{% if t.confidence %} ticket-conf-{{ t.confidence }}{% endif %}">
+    <div class="ticket-header">
+      <span class="tier-name">{{ t.label or (tier|replace('_', ' ')|upper) }}</span>
+      <span class="ticket-cost">{% if t.skip %}PASS{% else %}{{ t.total_cost|money }}{% endif %}</span>
+    </div>
+    {% if t.skip %}
+      <div class="ticket-skip-reason">{{ t.reasoning }}</div>
+    {% else %}
+    <div class="ticket-body">
+      {% for b in t.bets %}
+        <div class="bet-line">
+          {% if b.type == 'WIN' %}
+            <div class="bet-head">
+              <span class="bet-type">WIN</span>
+              <span class="bet-amt">{{ b.amount|money }}</span>
+              <span class="bet-odds">@ {{ b.bet_odds_label }}</span>
+            </div>
+            <div class="bet-runners">
+              <span class="pp-badge {{ b.horse.program_num | pp_class }}">{{ b.horse.program_num }}</span>
+              <span class="runner-name">{{ b.horse.name }}</span>
+            </div>
+            <div class="bet-detail">
+              → pays {{ b.payout_total|money }} (profit {{ b.profit|money }}) if right
+            </div>
+            <div class="bet-meta">
+              model: <strong>{{ "%.1f"|format(b.model_pct) }}%</strong>
+              · market: {{ "%.1f"|format(b.implied_pct) }}%
+              {% if b.edge_pct is defined %}
+                · edge: <span class="{% if b.edge_pct >= 30 %}edge-strong{% elif b.edge_pct >= 10 %}edge-pos{% elif b.edge_pct < -20 %}edge-neg{% endif %}">{{ "%+.0f%%"|format(b.edge_pct) }}</span>
+              {% elif b.horse.edge is not none %}
+                · edge:
+                <span class="{% if b.horse.edge >= 0.30 %}edge-strong{% elif b.horse.edge >= 0.10 %}edge-pos{% elif b.horse.edge < -0.20 %}edge-neg{% endif %}">
+                  {{ b.horse.edge|edgepct }}
+                </span>
+              {% endif %}
+            </div>
+            {% if b.clv_floor_label %}
+              <div class="bet-meta bet-meta-clv">
+                CLV floor: <strong>{{ b.clv_floor_label }}</strong>
+                {% if b.size_note %}· {{ b.size_note }}{% endif %}
+                {% if b.steam > 0 %}· <span class="steam-on">steam ↓</span>{% elif b.steam < 0 %}· <span class="steam-off">drift ↑</span>{% endif %}
+              </div>
+            {% endif %}
+            {% if b.note %}<div class="bet-note">{{ b.note }}</div>{% endif %}
+          {% elif b.type in ('EXACTA_BOX', 'TRIFECTA_BOX', 'SUPERFECTA_BOX') %}
+            <div class="bet-head">
+              <span class="bet-type">{{ b.type|replace('_', ' ') }}</span>
+              <span class="bet-amt">{{ b.amount|money }}</span>
+              <span class="bet-odds">${{ b.unit }} unit</span>
+            </div>
+            <div class="bet-runners">
+              {% for pn in b.horses %}<span class="pp-badge {{ pn | pp_class }}">{{ pn }}</span>{% endfor %}
+            </div>
+            <div class="bet-detail">{{ b.names|join(' · ') }}</div>
+            {% if b.note %}<div class="bet-note">{{ b.note }}</div>{% endif %}
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="ticket-reasoning">{{ t.reasoning }}</div>
+    {% endif %}
+  </div>
+  {% endif %}
+{% endmacro %}
+
+<!-- Two-lane bet menu. Each lane is a self-contained section so the
+     header + cards stay grouped at every screen size. -->
+<section class="tickets">
+  <div class="lane lane-crowd">
+    <header class="lane-head">
+      <div class="lane-name">CROWD PLEASERS</div>
+      <div class="lane-sub">most likely to win — lower variance, happier hit rate</div>
+    </header>
+    <div class="lane-cards">
+      {{ render_card('likely', tickets.get('likely')) }}
+      {{ render_card('lock',   tickets.get('lock')) }}
+    </div>
+  </div>
+
+  <div class="lane lane-sharp">
+    <header class="lane-head">
+      <div class="lane-name">SHARP PLAYS</div>
+      <div class="lane-sub">best price — higher variance, bigger payout when right</div>
+    </header>
+    <div class="lane-cards">
+      {{ render_card('value', tickets.get('value')) }}
+      {{ render_card('degen', tickets.get('degen')) }}
+    </div>
+  </div>
+</section>
+
+<!-- Contender table — reads left-to-right as the story:
+     where it opened (morning line) → where the public moved it (live odds + spark)
+     → what we think of it (win %) → what fair price that implies → verdict (edge) -->
+<section class="contenders">
+  <h2>Contenders</h2>
+  <table class="contender-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Horse</th>
+        <th class="col-style">Style</th>
+        <th class="num col-open" title="The track handicapper's pre-race guess at the closing odds.">Morning Line</th>
+        <th class="num col-live" title="The actual betting odds right now.">Live Odds</th>
+        <th class="num col-trend" title="How the price has moved from the morning line through every live poll. Green/down = steaming (being backed), red/up = drifting (being abandoned).">Odds Trend</th>
+        <th class="num col-model" title="Our model's estimated probability that this horse wins the race. (Higher % = our model thinks it's more likely to win.)">Model Win %</th>
+        <th class="num col-fair" title="What a fair bet should pay. If our model thinks the horse wins X% of the time, this is the price that breaks even long-run.">Fair Pay</th>
+        <th class="num col-edge" title="How the live tote price compares to what we think the horse is worth. BARGAIN: way underpriced. VALUE: priced under fair. FAIR: market and we agree. PRICEY: paying a premium. OVERPRICED: heavy public chalk. The site picks the most likely winner; this column just shows the price relationship.">Price</th>
+        <th class="col-notes">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in scores %}
+      <tr {% if s.composite <= -90 %}class="scratched"
+          {%- elif s.edge and s.edge >= 0.40 %}class="overlay-strong"
+          {%- elif s.edge and s.edge >= 0.20 %}class="overlay"
+          {%- elif s.edge and s.edge <= -0.40 %}class="underlay-strong"
+          {%- elif s.edge and s.edge <= -0.20 %}class="underlay"{% endif %}>
+        <td class="pp">{{ s.program_num }}</td>
+        <td class="horse">{{ s.name }}</td>
+        <td class="rs col-style">{{ s.run_style or '?' }}{{ s.quirin_speed_pts or '' }}</td>
+
+        <!-- Morning Line: where it opened -->
+        <td class="num col-open">
+          {% if s.ml_decimal %}
+            <div class="big">{{ s.ml_decimal|ftd }}</div>
+            <div class="impl">{{ "%.1f"|format((1.0/s.ml_decimal)*100) }}%</div>
+          {% else %}—{% endif %}
+        </td>
+
+        <!-- Live Odds: just the current price -->
+        <td class="num col-live">
+          {% if s.live_decimal %}
+            <div class="big">{{ s.live_decimal|ftd }}</div>
+            <div class="impl">{{ "%.1f"|format((1.0/s.live_decimal)*100) }}%</div>
+          {% else %}—{% endif %}
+        </td>
+
+        <!-- Odds Trend: sparkline + Δ% from morning-line open -->
+        <td class="num col-trend">
+          {% if s.live_decimal %}
+            {% set vals = history.get(s.program_num|string, []) %}
+            {% if vals|length >= 2 %}
+              {% set delta = (vals[-1] - vals[0]) / vals[0] * 100 %}
+              <div class="spark-row">
+                {{ vals|sparkline }}
+                <span class="spark-delta {% if delta <= -5 %}down{% elif delta >= 5 %}up{% endif %}">
+                  {% if delta < 0 %}{{ "%.0f"|format(delta) }}%{% else %}+{{ "%.0f"|format(delta) }}%{% endif %}
+                </span>
+              </div>
+            {% else %}—{% endif %}
+          {% else %}—{% endif %}
+        </td>
+
+        <!-- Win %: our model's probability -->
+        <td class="num col-model">
+          {% if s.composite > -90 %}
+            <div class="big">{{ "%.1f"|format(s.win_prob*100) }}%</div>
+          {% else %}—{% endif %}
+        </td>
+
+        <!-- Fair Price: decimal odds implied by our win % -->
+        <td class="num col-fair">
+          {% if s.composite > -90 %}
+            <div class="big">{{ s.fair_decimal|ftd }}</div>
+            <div class="impl">{{ "%.1f"|format((1.0/s.fair_decimal)*100) }}%</div>
+          {% else %}—{% endif %}
+        </td>
+
+        <!-- Price relationship: blended_p × decimal − 1. Tells you whether
+             the live tote price is generous or tight relative to our blended
+             estimate. Picks are made by likelihood (blended_p), not by this
+             column — so the picked horse can read OVERBET if it's a heavy
+             public chalk we agree on. -->
+        <td class="num col-edge">
+          {% if s.composite <= -90 or s.edge is none %}
+            <div class="verdict-call neutral">—</div>
+          {% elif s.edge >= 0.40 %}
+            <div class="verdict-call hammer">BARGAIN</div>
+            <div class="verdict-pct">{{ s.edge|edgepct }}</div>
+          {% elif s.edge >= 0.20 %}
+            <div class="verdict-call bet">VALUE</div>
+            <div class="verdict-pct">{{ s.edge|edgepct }}</div>
+          {% elif s.edge <= -0.40 %}
+            <div class="verdict-call trap">OVERPRICED</div>
+            <div class="verdict-pct">{{ s.edge|edgepct }}</div>
+          {% elif s.edge <= -0.20 %}
+            <div class="verdict-call pass">PRICEY</div>
+            <div class="verdict-pct">{{ s.edge|edgepct }}</div>
+          {% else %}
+            <div class="verdict-call neutral">FAIR</div>
+            <div class="verdict-pct">{{ s.edge|edgepct }}</div>
+          {% endif %}
+        </td>
+
+        <td class="notes col-notes">{{ s.notes|join(', ') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="table-legend">
+    <span class="verdict-call hammer inline">BARGAIN</span> ≥ +40% ·
+    <span class="verdict-call bet inline">VALUE</span> +20–40% ·
+    <span class="verdict-neutral-inline">FAIR</span> ±20% ·
+    <span class="verdict-call pass inline">PRICEY</span> −20 to −40% ·
+    <span class="verdict-call trap inline">OVERPRICED</span> ≤ −40%
+  </p>
+</section>
+
+<footer>
+  <small>
+    auto-refreshes every 30 sec ·
+    <a href="/api/health">health</a> ·
+    {{ meta.track }} R{{ meta.race_num }} ·
+    {% if next_race %}<a href="{{ url_for('race_view', track=next_race.track, day=next_race.day, race=next_race.race_num) }}">next →</a>{% endif %}
+  </small>
+</footer>
+
+</div>
+</body>
+</html>

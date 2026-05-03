@@ -1,0 +1,16 @@
+[Unit]
+Description=derby.node44 Flask app
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/derby/app
+Environment="DERBY_INGEST_USER=scraper"
+Environment="DERBY_INGEST_PASS=<REDACTED — generate fresh on redeploy>"
+ExecStart=/home/ubuntu/derby/app/.venv/bin/gunicorn -b 127.0.0.1:8000 -w 2 --timeout 30 app:app
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

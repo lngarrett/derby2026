@@ -1,0 +1,52 @@
+{
+  "endpoints": {
+    "wpsfullpools": {
+      "Debug": "off",
+      "UTS": "1777605654794",
+      "PoolTotalsContext": {
+        "Track": "CD",
+        "Type": "Thoroughbred",
+        "Race": "13"
+      },
+      "WPSPools": {
+        "Track": "CD",
+        "Type": "Thoroughbred",
+        "Entries": [],
+        "PctRace": "0"
+      }
+    },
+    "exoticpools": {
+      "Debug": "off",
+      "UTS": "1777605655040",
+      "PoolTotalsContext": {
+        "Track": "CD",
+        "Type": "Thoroughbred",
+        "Race": "13"
+      },
+      "PoolTotals": []
+    },
+    "oddsmtppost": {
+      "Debug": "off",
+      "UTS": "1777605655253",
+      "MtpInfo": {
+        "BrisCode": "cd",
+        "Mtp": null,
+        "RaceNum": "13"
+      },
+      "PostTime": {
+        "BrisCode": "cd",
+        "PostTime": ""
+      },
+      "WinOdds": {
+        "Entries": []
+      }
+    }
+  },
+  "track": "CD",
+  "race": 13,
+  "date": "20260501",
+  "day": "friday",
+  "fetched_at": "2026-05-01T03:20:55.315831+00:00",
+  "scheduled_post": "2026-05-01T22:51:00+00:00",
+  "computed_mtp": 1170
+}

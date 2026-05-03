@@ -1,0 +1,22 @@
+# Secrets
+.secrets/
+*.pem
+*.key
+.env
+.env.*
+cookies.txt
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Local logs
+*.log
